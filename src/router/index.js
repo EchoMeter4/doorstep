@@ -3,6 +3,7 @@ import LoginView from '@/views/LoginView.vue'
 import { useAuthStore } from '@/stores/auth.js'
 import DashboardView from '@/views/DashboardView.vue'
 import RoleManagementView from '@/views/RoleManagementView.vue'
+import ZoneManagementView from '@/views/ZoneManagementView.vue'
 import AppLayout from '@/components/AppLayout.vue'
 
 const router = createRouter({
@@ -16,6 +17,7 @@ const router = createRouter({
       children: [
         { path: 'dashboard', name: 'dashboard', component: DashboardView, meta: { title: 'Dashboard' } },
         { path: 'roles', name: 'roles', component: RoleManagementView, meta: { title: 'Gestionar Roles' } },
+        { path: 'zones', name: 'zones', component: ZoneManagementView, meta: { title: 'Gestión de Zonas Restringidas' } },
       ],
     },
   ],

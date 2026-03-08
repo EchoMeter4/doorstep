@@ -1,7 +1,7 @@
 <script setup>
 import LogoSvg from '@/components/LogoSvg.vue'
 import SidebarButton from '@/components/SidebarButton.vue'
-import { ChartPieIcon, UserGroupIcon } from '@heroicons/vue/24/solid'
+import { ChartPieIcon, MapPinIcon, UserGroupIcon } from '@heroicons/vue/24/solid'
 
 const sections = [
   {
@@ -13,6 +13,11 @@ const sections = [
     name: 'Roles',
     icon: UserGroupIcon,
     routeName: 'roles',
+  },
+  {
+    name: 'Zonas Restringidas',
+    icon: MapPinIcon,
+    routeName: 'zones',
   },
 ]
 </script>
