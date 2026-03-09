@@ -8,6 +8,8 @@ import FilterToggle from '@/components/FilterToggle.vue'
 import IconBadge from '@/components/IconBadge.vue'
 import OverflowBadgeList from '@/components/OverflowBadgeList.vue'
 import PillSelect from '@/components/PillSelect.vue'
+import BaseModal from '@/components/BaseModal.vue'
+import ZoneDetails from '@/components/zones/ZoneDetails.vue'
 
 const zones = ref([
   {
@@ -139,15 +141,27 @@ const filteredZones = computed(() => {
 
 const activeZones = computed(() => zones.value.filter((z) => z.enabled).length)
 const inactiveZones = computed(() => zones.value.filter((z) => !z.enabled).length)
+
+const selectedZone = ref(null)
+function openDetailsModal(zone) {
+  selectedZone.value = zone
+}
+
+function closeDetailsModal() {
+  selectedZone.value = null
+}
 </script>
 
 <template>
   <div class="flex flex-col gap-6 size-full">
+    <base-modal :is-open="selectedZone !== null" @close="closeDetailsModal">
+      <zone-details :zone="selectedZone" />
+    </base-modal>
     <!-- Main content card -->
     <div class="bg-white shadow-sm rounded-4xl overflow-hidden">
       <!-- Filter bar -->
       <div class="px-6 pt-4 pb-3 border-b border-gray-100 flex flex-col gap-3">
-        <!-- Row 1: search + filters + add button -->
+        <!-- search + filters + add button -->
         <div class="flex items-center gap-3">
           <search-input v-model="search" placeholder="Buscar zona..." class="flex-1" />
           <div class="flex flex-row items-center gap-2">
@@ -182,13 +196,16 @@ const inactiveZones = computed(() => zones.value.filter((z) => !z.enabled).lengt
       <!-- Data grid -->
       <div class="min-h-0 overflow-auto">
         <!-- Header row -->
-        <div class="grid grid-cols-[38%_15%_32%_15%] bg-brand-primary-700 py-5">
-          <div class="px-6 text-xs font-semibold text-white uppercase tracking-wider">Zona</div>
-          <div class="px-6 text-xs font-semibold text-white uppercase tracking-wider">Tipo</div>
-          <div class="px-6 text-xs font-semibold text-white uppercase tracking-wider">
-            Roles con Acceso
+        <div
+          class="grid grid-cols-[38%_15%_32%_15%] bg-brand-primary-700 py-5 text-xs font-semibold text-white uppercase tracking-wider"
+        >
+          <div
+            class="px-6"
+            v-for="header in ['zona', 'tipo', 'roles con acceso', 'estatus']"
+            :key="header"
+          >
+            {{ header }}
           </div>
-          <div class="px-6 text-xs font-semibold text-white uppercase tracking-wider">Estatus</div>
         </div>
 
         <!-- Data rows -->
@@ -196,6 +213,8 @@ const inactiveZones = computed(() => zones.value.filter((z) => !z.enabled).lengt
           v-for="zone in filteredZones"
           :key="zone.id"
           class="grid grid-cols-[38%_15%_32%_15%] border-b border-gray-100 hover:bg-gray-50 transition-colors cursor-pointer items-center"
+          role="button"
+          @click="openDetailsModal(zone)"
         >
           <!-- Zone name + description -->
           <div class="px-6 py-4">
