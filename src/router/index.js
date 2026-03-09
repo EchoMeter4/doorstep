@@ -15,9 +15,24 @@ const router = createRouter({
       path: '/',
       component: AppLayout,
       children: [
-        { path: 'dashboard', name: 'dashboard', component: DashboardView, meta: { title: 'Dashboard' } },
-        { path: 'roles', name: 'roles', component: RoleManagementView, meta: { title: 'Gestionar Roles' } },
-        { path: 'zones', name: 'zones', component: ZoneManagementView, meta: { title: 'Gestión de Zonas Restringidas' } },
+        {
+          path: 'dashboard',
+          name: 'dashboard',
+          component: DashboardView,
+          meta: { title: 'Dashboard' },
+        },
+        {
+          path: 'roles',
+          name: 'roles',
+          component: RoleManagementView,
+          meta: { title: 'Gestionar Roles' },
+        },
+        {
+          path: 'zones',
+          name: 'zones',
+          component: ZoneManagementView,
+          meta: { title: 'Gestión de Zonas Restringidas' },
+        },
       ],
     },
   ],
@@ -28,7 +43,7 @@ router.beforeEach(async (to) => {
   try {
     await auth.me()
   } catch (e) {
-      console.error('Error fetching user:', e)
+    console.error('Error fetching user:', e)
   }
 
   if (to.name !== 'login' && !auth.user) {

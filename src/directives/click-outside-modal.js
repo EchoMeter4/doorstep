@@ -1,12 +1,12 @@
 export default {
-  bind(el) {
+  beforeMount(el) {
     // Clean up any previous listeners from HMR
     if (el._clickOutside) {
       document.removeEventListener('click', el._clickOutside, true)
       delete el._clickOutside
     }
   },
-  inserted(el, binding, vnode) {
+  mounted(el, binding) {
     el._clickOutside = function (event) {
       if (el === event.target || el.contains(event.target)) {
         return
@@ -16,7 +16,6 @@ export default {
       while (currentElement) {
         let checks = [
           currentElement.hasAttribute && currentElement.hasAttribute('data-click-outside-ignore'),
-
           currentElement.classList && currentElement.classList.contains('mx-datepicker-main'),
         ]
 
@@ -27,13 +26,13 @@ export default {
         currentElement = currentElement.parentElement
       }
 
-      binding.value(event, vnode)
+      binding.value(event)
     }
 
     document.addEventListener('click', el._clickOutside, true)
   },
 
-  unbind(el) {
+  unmounted(el) {
     document.removeEventListener('click', el._clickOutside, true)
     delete el._clickOutside
   },

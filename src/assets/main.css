@@ -3,7 +3,7 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-family-sans: "Poppins", sans-serif;
+  --font-family-sans: 'Poppins', sans-serif;
 
   --color-brand-primary-50: #eef3ff;
   --color-brand-primary-100: #dbe6ff;
@@ -24,7 +24,7 @@
 
 body {
   @apply font-sans;
-  background-color: #FAFBFC;
+  background-color: #fafbfc;
 }
 
 button:hover {
