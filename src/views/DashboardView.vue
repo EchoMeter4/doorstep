@@ -9,6 +9,8 @@ import AccessBreakdownPanel from '@/components/dashboard/AccessBreakdownPanel.vu
 import WeeklyTrafficChart from '@/components/dashboard/WeeklyTrafficChart.vue'
 import ZoneComparisonChart from '@/components/dashboard/ZoneComparisonChart.vue'
 import RecentAccessList from '@/components/dashboard/RecentAccessList.vue'
+import jsPDF from 'jspdf'
+import autoTable from 'jspdf-autotable'
 
 const logsStore = useLogsStore()
 const usersStore = useUsersStore()
@@ -161,11 +163,6 @@ const recentLogs = computed(() =>
 
 // PDF export (dynamic import to keep bundle lean)
 async function generatePdf() {
-  const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
-    import('jspdf'),
-    import('jspdf-autotable'),
-  ])
-
   const doc = new jsPDF()
 
   doc.setFontSize(18)
